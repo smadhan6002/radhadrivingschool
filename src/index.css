@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+@theme {
+  --color-radha-bg: #FAF8F5;
+  --color-radha-bgSec: #F4EFE6;
+  --color-radha-card: #FFFFFF;
+  --color-radha-emerald: #064E3B;
+  --color-radha-emeraldLight: #047857;
+  --color-radha-emeraldDark: #022C22;
+  --color-radha-gold: #D97706;
+  --color-radha-goldLight: #F59E0B;
+  --color-radha-goldDark: #B45309;
+  --color-radha-charcoal: #111827;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  background-color: #FAF8F5;
+  color: #111827;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Rich Emerald & Gold Subtle Decorative Background Pattern */
+.bg-radha-pattern {
+  background-image: 
+    radial-gradient(circle at 15% 20%, rgba(217, 119, 6, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(6, 78, 59, 0.07) 0%, transparent 40%),
+    radial-gradient(2px 2px at 40px 60px, rgba(217, 119, 6, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 150px 200px, rgba(4, 120, 87, 0.25), transparent),
+    radial-gradient(2px 2px at 300px 100px, rgba(217, 119, 6, 0.25), transparent);
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #D97706 0%, #F59E0B 50%, #B45309 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-emerald {
+  background: linear-gradient(135deg, #064E3B 0%, #047857 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.shadow-glow-gold {
+  box-shadow: 0 10px 25px -5px rgba(217, 119, 6, 0.35);
+}
+
+.shadow-glow-emerald {
+  box-shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.3);
+}
+
+.shadow-card {
+  box-shadow: 0 10px 30px -10px rgba(6, 78, 59, 0.08);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #D97706;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B45309;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scaleUp {
+  animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Intersection Observer Scroll Reveal Animation */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Desktop Image Hover Effect (300ms smooth scale 1 -> 1.03) */
+@media (hover: hover) and (pointer: fine) {
+  .img-hover-zoom {
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .img-hover-zoom:hover {
+    transform: scale(1.03);
+  }
+}
+
+/* Lightbox Modal Animations */
+@keyframes lightboxBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lightboxScale {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-lightboxBackdrop {
+  animation: lightboxBackdrop 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-lightboxScale {
+  animation: lightboxScale 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==========================================================================
+   3D ANIMATION & ELEVATION UTILITIES
+   ========================================================================== */
+
+/* Perspective Containers */
+.perspective-800 {
+  perspective: 800px;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-2000 {
+  perspective: 2000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* 3D Depth Floating Layer within 3D Cards */
+.translate-z-10 {
+  transform: translateZ(10px);
+}
+
+.translate-z-20 {
+  transform: translateZ(20px);
+}
+
+.translate-z-30 {
+  transform: translateZ(30px);
+}
+
+/* 3D Card Hover & Elevation Effects */
+.card-3d-glow {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-3d-glow:hover {
+    box-shadow: 0 20px 35px -10px rgba(6, 78, 59, 0.16), 0 0 20px 2px rgba(217, 119, 6, 0.2);
+  }
+}
+
+/* 3D Gentle Floating Keyframes */
+@keyframes float3D {
+  0%, 100% {
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotateX(2deg) rotateY(-2deg);
+  }
+}
+
+@keyframes float3DSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.2deg);
+  }
+}
+
+.animate-float-3d {
+  animation: float3D 5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float3DSlow 7s ease-in-out infinite;
+}
+
+/* Ambient Pulsing Glow */
+@keyframes ambientGlow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.08);
+  }
+}
+
+.animate-ambient-glow {
+  animation: ambientGlow 4s ease-in-out infinite;
+}
+
+/* Button & Card Shimmer Light Reflection Sweep Effect */
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-100%) rotate(25deg);
+  }
+  100% {
+    transform: translateX(200%) rotate(25deg);
+  }
+}
+
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%) rotate(25deg);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.shine-effect:hover::after {
+  animation: shineSweep 1.2s ease-in-out;
+}
+
+/* 3D Button Micro-Interactions */
+.btn-3d {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+}
+
+.btn-3d:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.btn-3d:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+
+
